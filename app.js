@@ -60,11 +60,3 @@ expenseform.addEventListener("submit", function (e) {
 
 });
 
-function calculateTotalExpenses() {
-    let total = 0;
-    expenses.forEach(expense => {
-        total += parseFloat(expense.expenseValue);
-    });
-    return total;
-}
- 
