@@ -1,48 +1,53 @@
-name : ci/CD
+name: CI/CD
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Get the  code
-        uses: actions/checkout@v3
+      - name: Get the code
+        uses: actions/checkout@v4
+
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: '26'
+          node-version: '20'
+
       - name: Run Tests
         run: node logic.test.js
-  
+
   deploy:
     needs: test
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       pages: write
       id-token: write
-      environments: 
-        name: github-pages
-        url: ${{ steps.deployment.outputs.page_url }}
-      steps:
-        - name: Get the code
-          uses: actions/checkout@v3
-        - name: keep the website
-          run: /
-           mkdir public
-           cp index.html style.css logic.js app.js public/
-        - name: upload the website
-          uses: actions/upload-pages-artifact@v1
-          with:
-            path: public
 
-        - name: deploy to github pages
-          id: deployment
-          uses: actions/deploy-pages@v1
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Keep the website
+        run: |
+          mkdir public
+          cp index.html style.css logic.js app.js public/
+
+      - name: Upload the website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
 
   
