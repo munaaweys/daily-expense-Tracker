@@ -13,8 +13,8 @@ infoDIV.style.display = "none";
 
 //variables to store budget and expenses
 let budget = 0;
-let expenses = [];
-
+//let expenses = [];
+let expenses = 10;
 //add event listener to the button of setting budget
 budgetform.addEventListener("submit", function (e) {
     e.preventDefault();
