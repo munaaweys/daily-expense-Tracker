@@ -17,47 +17,46 @@ h1{
 }
 
 h2{
-   font-size: 1.1rem; 
+    font-size: 1.1rem;
     margin-bottom: 5px;
     color: rgb(55, 76, 109);
 }
+
 .main{
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
+/* Fixed: use .raw consistently (you had .row in one rule) */
 .raw{
     display: flex;
     gap: 16px;
 }
 
-.row > * {
-  flex: 1;                /* equal widths */
-  min-width: 0;
+.raw > * {
+    flex: 1;          /* equal widths */
+    min-width: 0;     /* prevents overflow in flex children */
 }
 
 section{
-    flex: 1;
-    border: 1px solid  rgb(55, 76, 109);;
+    border: 1px solid rgb(55, 76, 109);
     padding: 15px;
     margin: 15px;
     border-radius: 8px;
-     background-color: rgb(240, 246, 252);
-   
+    background-color: rgb(240, 246, 252);
 }
 
 form{
-display: flex;
-flex-direction: column;
-padding: 10px;
-gap: 10px;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
 }
 
 label{
     display: block;
     font-size: 18px;
-    
 }
 
 input{
@@ -74,12 +73,10 @@ select{
     height: 35px;
     font-size: 16px;
     background-color: white;
-    padding:  5px;
-    cursor: pointer;
+    padding: 5px;
     border: 1px solid #999;
     border-radius: 5px;
     cursor: pointer;
-
 }
 
 button{
@@ -90,11 +87,12 @@ button{
     color: rgb(250, 252, 254);
     border-radius: 10px;
     width: 140px;
+    cursor: pointer;
 }
 
 button:hover{
     background-color: white;
-    color: rgb(55, 76, 109)
+    color: rgb(55, 76, 109);
 }
 
 ul{
@@ -106,44 +104,75 @@ ul{
     font-weight: bold;
     color: rgb(55, 76, 109);
 }
+#total-budget{ color: green; }
+#total-expenses{ color: red; }
+#remaining-budget{ color: blue; }
 
-#total-budget{
-    color: green;
-}
-#total-expenses{
-    color: red;
-}
-#remaining-budget{
-    color: blue;
-}
-#expense-history {
+#expense-history{
     padding: 10px 25px;
 }
-
-#expense-history li {
+#expense-history li{
     padding: 8px;
     border-bottom: 1px solid #ccc;
 }
 
-/* Summary */
-section p {
+section p{
     margin: 10px 0;
     font-size: 16px;
 }
 
-/* Mobile screens */
-@media (max-width: 600px) {
-    section {
-        margin: 10px;
+/* ============ MOBILE ============ */
+@media (max-width: 700px) {
+    h1{
+        font-size: 1.25rem;
+        padding: 10px;
     }
 
-    input {
-        max-width: 100%;
-    }
-    h1{
-        font-size: 1.2rem;
-    }
     h2{
         font-size: 1rem;
+    }
+
+    /* Stack rows vertically instead of crushing them */
+    .raw{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Remove the outer left/right margin on sections so they use full width */
+    section{
+        margin: 0 10px;
+        padding: 12px;
+    }
+
+    .main{
+        gap: 10px;
+        padding-bottom: 15px;
+    }
+
+    /* Form fields take full width */
+    input,
+    select{
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Buttons stretch full width on phone, easier to tap */
+    button{
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    label{
+        font-size: 16px;
+    }
+
+    section p{
+        font-size: 15px;
+        margin: 8px 0;
+    }
+
+    #expense-history{
+        padding: 8px 15px;
     }
 }
