@@ -13,8 +13,8 @@ infoDIV.style.display = "none";
 
 //variables to store budget and expenses
 let budget = 0;
-//let expenses = [];
-let expenses = 10;
+let expenses = [];
+
 //add event listener to the button of setting budget
 budgetform.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -37,8 +37,9 @@ expenseform.addEventListener("submit", function (e) {
     expenses.push({ expenseValue, categoryValue });
     
     // calculate total expenses
-    let totalExpenses = calculateTotalExpenses();
-    
+    let totalExpenses = calculateTotalExpenses(expenses);
+    // calculate remaining budget
+    let remainingBudget = calculateRemainingBudget(budget, expenses);
 
    //display the infoDIV
    infoDIV.style.display = "";
@@ -46,8 +47,7 @@ expenseform.addEventListener("submit", function (e) {
     totalbudget.innerHTML = budget;
     //update the total expenses
     totalexpenses.innerHTML = totalExpenses
-    //remaing budget
-    let remainingBudget = budget - totalExpenses;
+    
     remainingbudget.innerHTML = remainingBudget;
     remainingbudget.style.color = remainingBudget < 0 ? "red" : "green";
 

@@ -1,0 +1,21 @@
+{
+  "name": "experse-tracker",
+  "version": "1.0.0",
+  "description": "A simple application for tracking daily expenses.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/munaaweys/daily-expense-Tracker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/munaaweys/daily-expense-Tracker/issues"
+  },
+  "homepage": "https://github.com/munaaweys/daily-expense-Tracker#readme"
+}
