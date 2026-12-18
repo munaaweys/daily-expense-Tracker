@@ -5,7 +5,6 @@ function calculateTotalExpenses(expenses) {
     });
     return total;
 }
- 
 
 function calculateRemainingBudget(budget, expenses) {
     let totalExpenses = calculateTotalExpenses(expenses);
