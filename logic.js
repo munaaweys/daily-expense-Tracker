@@ -1,5 +1,5 @@
 function calculateTotalExpenses(expenses) {
-    let total = 0;
+    let total ;
     expenses.forEach(expense => {
         total += parseFloat(expense.expenseValue);
     });
